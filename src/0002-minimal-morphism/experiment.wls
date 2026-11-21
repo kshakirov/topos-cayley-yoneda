@@ -10,12 +10,26 @@ Print[List @@ f];
 source[Morphism[_, from_, _]] := from;
 target[Morphism[_, _, to_]] := to;
 
-Print[source[f]];
-Print[target[f]];
 
 g = Morphism[gName, B, C];
+h_h = Morphism[gName, C, D];
 
-Print[g]; 
+
+compose[
+    Morphism[fName_, fSource_, fTarget_],
+    Morphism[iSource_]
+] /; fSource === iSource :=
+	Morphism[fName, fSource, fTarget];
+
+
+compose[
+	Morphism[iTarget_],
+	Morphism[fName_, fSource_, fTarget_]
+
+] /; fTarget === iTarget :=
+	Morphism[fName, fSource, fTarget];
+
+
 
 compose[
     Morphism[gName_, gSource_, gTarget_],
@@ -32,9 +46,13 @@ compose[
 ] /; fTarget === gSource :=
     Morphism[Composite[gName, fName], fSource, gTarget];
 
-h = compose[g, f];
 
-Print[h];
+
+
+
+h = compose[g, f];
+p
+
 
 
 Print["Now we are  experimenting with the wrong one the output must not resolve the compose just outputs it as it is"]
@@ -49,27 +67,37 @@ Print[k];
 
 
 Print["Morphism Identity"]
-identity[
-	Morphism[iName_, iSource_, iSource_]
-]/; iSource === iSource :=
-	Morphism[Identity[iName], iSource,iSource];
 
-idA= Morphism[aName, A,A]
-
+idA= Morphism[A]
+idB =Morphism[B]
 Print[idA]
 
 
-b = Morphism[Identity[aName], A,B]
+a  = Morphism[aName, A,B]
 
-Print[b]
-
-
+Print[a]
 
 
+idAba = compose[ a, idA]
+Print["Compose  A -> B (after) idA "]
+Print[idAba]
+
+abIdB =compose[idB, a]
+
+Print["Compose idB (after) A -> B "]
+Print[abIdB]
+
+
+
+ff = Morphism[fname, A, B];
+gg = Morphism[gName, B, C];
+hh = Morphism[hName, C, D];
 
 
 
 
-idH = compose[ f, idA]
-Print["Compose Identity"]
-Print[idH]
+Print["Associativity f g h_h, A->B,  B ->C, C->D"]
+
+lassoc = compose[compose[hh, gg],ff]
+
+Print[lassoc]
