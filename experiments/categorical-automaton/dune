@@ -1,3 +1,3 @@
 (executable
  (name main)
- (modules space product morphism object main))
+ (modules space product morphism cat_object main))
