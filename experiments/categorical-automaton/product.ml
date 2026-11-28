@@ -1,8 +1,8 @@
 (* All offsets are byte offsets into Space; integers are encoded as u32 LE. *)
-type projection = { parent : int; target : int; morphism_id : int }
+type projection = { parent : int; target : int; morphism_id : int; next_morphism_addr: int }
 
 let pair_size = 8
-let projection_size = 12
+let projection_size = 16
 
 let create space ~left_target ~right_target ~left_morphism ~right_morphism =
   let pair = Space.alloc space pair_size in
@@ -25,4 +25,6 @@ let projection_addresses space pair =
 let read_projection space address =
   { parent = Space.read_u32 space address;
     target = Space.read_u32 space (address + 4);
-    morphism_id = Space.read_u32 space (address + 8) }
+    morphism_id = Space.read_u32 space (address + 8);
+    next_morphism_addr = Space.read_u32 space (address + 12)
+                  }
