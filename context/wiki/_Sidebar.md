@@ -1,0 +1,5 @@
+- [Home](Home-EN) · [Главная](Home-RU)
+- [Architecture](Architecture) · [Архитектура](Architecture-RU)
+- [Engineering Decisions](Engineering-Decisions) · [Решения](Engineering-Decisions-RU)
+- [Research](Research) · [Исследования](Research-RU)
+- [Issues](https://github.com/kshakirov/topos-cayley-yoneda/issues)
