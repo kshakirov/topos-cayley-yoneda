@@ -1,3 +1,9 @@
+(library
+ (name automaton)
+ (wrapped false)
+ (modules space product morphism cat_object))
+
 (executable
  (name main)
- (modules space product morphism cat_object main))
+ (modules main)
+ (libraries automaton))
