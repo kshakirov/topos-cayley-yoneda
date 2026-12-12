@@ -12,3 +12,9 @@ let add_morphism_addr space obj_addr morphism_addr =
 
 let add_data space  obj_addr data =
   Space.write_u32 space obj_addr data 
+
+let read_obj space addr =
+  let o_a = Space.read_u32 space addr in
+  let d_a = o_a + 4 in
+  let m_a = o_a + 8 in
+  {data_addr = d_a; next_morphism_addr = m_a}

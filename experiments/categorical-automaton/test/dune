@@ -1,3 +1,8 @@
 (test
  (name test_morphism)
  (libraries automaton))
+
+
+(test
+ (name test_automaton)
+ (libraries automaton))

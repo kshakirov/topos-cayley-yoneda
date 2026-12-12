@@ -5,12 +5,12 @@ let morphism_square space  src  dst =
   Printf.printf "result is %d  a = %d\n" result a;
   Space.write_u32 space dst result
 
-let apply_morphism space func_table cat_object =
-  let morphism_addr = Space.read_u32  space (cat_object + 4) in
-  let dst_addr = Space.read_u32 space (morphism_addr + 4) in
-  let func_id = Space.read_u32 space (morphism_addr + 8) in
-  let func = Dynarray.get  func_table func_id in
-  func space cat_object dst_addr 
+(* let apply_morphism space func_table cat_object = *)
+(*   let morphism_addr = Space.read_u32  space (cat_object + 4) in *)
+(*   let dst_addr = Space.read_u32 space (morphism_addr + 4) in *)
+(*   let func_id = Space.read_u32 space (morphism_addr + 8) in *)
+(*   let func = Dynarray.get  func_table func_id in *)
+(*   func space cat_object dst_addr  *)
   
 
 
@@ -25,7 +25,7 @@ let () =
   Cat_object.add_data  space a 3;
   
   Morphism.create_morphism space func_table morphism_square  a b ;
-  apply_morphism  space func_table a;
+  Morphism.apply_morphism  space func_table a;
 
   Printf.printf "%d \n" (Space.read_u32 space b)
 
