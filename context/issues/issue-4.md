@@ -4,7 +4,7 @@
 - State: OPEN
 - Author: kshakirov
 - Created: 2026-12-06T19:22:28Z
-- Updated: 2026-12-06T19:22:28Z
+- Updated: 2026-12-12T21:08:26Z
 - Closed: —
 
 ## Description
@@ -36,6 +36,14 @@ Scope excludes products, recursion and new dispatchers. Prerequisite for #3.
 [ADR 0006 EN](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0006_morphism_construction_and_application.en.md) · [RU](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0006_morphism_construction_and_application.md)
 
 [ADR 0007 EN](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0007_sequential_composition.en.md) · [RU](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0007_sequential_composition.md)
+
+### ADR 0008 — Операционный автомат / Operating automaton
+
+**RU.** Основная проверка: `3 → square → 9 → increment → 10`. Проверить значение и адрес после каждого `step`, остановку на конечном объекте и тот же результат отдельного `run`. Представление отсутствующей связи и сигнатура возврата APPLY открыты. Цепочка `5 → 6 → 12` остаётся дополнительной проверкой.
+
+**EN.** Primary check: `3 → square → 9 → increment → 10`. Verify the value and current address after each `step`, termination at the final object, and the same outcome in a separate `run`. The absent-link representation and APPLY return signature remain open. The `5 → 6 → 12` chain remains an additional check.
+
+[ADR 0008 RU](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0008_operating_automaton.md) · [EN](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0008_operating_automaton.en.md)
 
 ## Comments
 

@@ -4,4 +4,8 @@
 
 The build currently fails because APPLY expects `int -> int` and ADD has type `Space.t -> int -> int -> unit`. The current code writes the arrow link at the destination. The sequential experiment calls for an outgoing link at the source. The shared object layout and representation of an absent link remain open.
 
+## Next stage
+
+`Automaton` holds the current address. `step` executes the outgoing morphism through APPLY and advances to its destination. `run` repeats steps until an object has no outgoing link. Implementation is pending. [ADR 0008](ADR-0008-Operating-Automaton)
+
 [Русский](Architecture-RU)

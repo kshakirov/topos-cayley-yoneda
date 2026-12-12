@@ -7,4 +7,6 @@
 - 0006 — [Morphism construction and application](ADR-0006-Morphism-Application) · [EN](ADR-0006-Morphism-Application) · [RU](ADR-0006-Morphism-Application-RU) · [source](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0006_morphism_construction_and_application.en.md)
 - 0007 — [Sequential composition](ADR-0007-Sequential-Composition) · [EN](ADR-0007-Sequential-Composition) · [RU](ADR-0007-Sequential-Composition-RU) · [source](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0007_sequential_composition.en.md)
 
+- 0008 — [Operating automaton](ADR-0008-Operating-Automaton) · [EN](ADR-0008-Operating-Automaton) · [RU](ADR-0008-Operating-Automaton-RU) · [source](https://github.com/kshakirov/topos-cayley-yoneda/blob/dev/doc/adr/0008_operating_automaton.en.md)
+
 Number 0003 is reserved by the Yoneda issue. No ADR file was found.
