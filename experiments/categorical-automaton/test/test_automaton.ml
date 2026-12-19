@@ -21,8 +21,12 @@ let rec run_automaton  (space : Space.t)  (data : automaton_data)  (state : auto
     )
   |ApplyMorphism ->
     Morphism.apply_morphism space func_table data.obj_addr;
+   
     run_automaton space data Transit func_table
-  |Transit -> 1
+  |Transit ->
+    let dst_obj = Morphism.get_morphism_dst space data.morphism_addr in
+    run_automaton space {obj_addr= dst_obj; morphism_addr = data.morphism_addr} ChooseMorphism func_table
+    
   |End -> 1
 
     

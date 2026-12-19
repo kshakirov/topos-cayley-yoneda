@@ -27,3 +27,9 @@ let apply_morphism space func_table cat_object =
   let func_id = Space.read_u32 space (morphism_addr + 8) in
   let func = Dynarray.get  func_table func_id in
   func space cat_object dst_addr
+
+let get_morphism_dst space morph_addr =
+  Space.read_u32 space (morph_addr + 4)
+
+
+  

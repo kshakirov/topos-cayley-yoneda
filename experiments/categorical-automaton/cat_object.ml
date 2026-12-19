@@ -1,4 +1,4 @@
-type t = { data_addr : int ; next_morphism_addr : int }
+type t = { data : int ; next_morphism_addr : int }
 
 let data_addr_size = 4
 let next_morphism_size =4
@@ -15,6 +15,5 @@ let add_data space  obj_addr data =
 
 let read_obj space addr =
   let o_a = Space.read_u32 space addr in
-  let d_a = o_a + 4 in
-  let m_a = o_a + 8 in
-  {data_addr = d_a; next_morphism_addr = m_a}
+  let m_a = Space.read_u32 space (addr + 4) in
+  {data = o_a; next_morphism_addr = m_a}
